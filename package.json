@@ -1,10 +1,9 @@
 {
   "name": "bahamas-backend",
   "version": "1.0.0",
-"scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch src/app.ts",
-    "build": "tsc",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/app.ts",
+    "build": "node node_modules/typescript/bin/tsc",
     "start": "node dist/app.js"
   },
   "dependencies": {
