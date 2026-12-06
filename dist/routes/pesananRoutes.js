@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const pesananController_1 = require("../controllers/pesananController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const router = (0, express_1.Router)();
+router.post("/", authMiddleware_1.verifyToken, pesananController_1.createPesanan);
+router.get("/", authMiddleware_1.verifyToken, pesananController_1.getPesanan);
+router.get("/:id", authMiddleware_1.verifyToken, pesananController_1.getPesananById);
+router.put("/:id/status", authMiddleware_1.verifyToken, authMiddleware_1.adminOnly, pesananController_1.updateStatusPesanan);
+exports.default = router;
