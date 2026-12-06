@@ -97,7 +97,7 @@ async function deleteProduct(req, res) {
         }
         res.json({ message: "Produk berhasil dihapus" });
     }
-    catch {
+    catch (error) {
         res.status(400).json({ message: "Produk tidak bisa dihapus karena sudah ada di transaksi" });
     }
 }
