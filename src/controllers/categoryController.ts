@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { db } from "../config/database";
+import { isForeignKeyConstraintError } from "../utils/databaseErrors";
 
 export async function getCategories(_req: Request, res: Response) {
   const [rows] = await db.query("SELECT * FROM kategori ORDER BY id DESC");
@@ -50,7 +51,11 @@ export async function deleteCategory(req: Request, res: Response) {
     }
 
     res.json({ message: "Kategori berhasil dihapus" });
-  } catch {
-    res.status(400).json({ message: "Kategori masih digunakan produk" });
+  } catch (error) {
+    if (isForeignKeyConstraintError(error)) {
+      return res.status(400).json({ message: "Kategori masih digunakan produk" });
+    }
+
+    throw error;
   }
 }

@@ -5,6 +5,7 @@ exports.createCategory = createCategory;
 exports.updateCategory = updateCategory;
 exports.deleteCategory = deleteCategory;
 const database_1 = require("../config/database");
+const databaseErrors_1 = require("../utils/databaseErrors");
 async function getCategories(_req, res) {
     const [rows] = await database_1.db.query("SELECT * FROM kategori ORDER BY id DESC");
     res.json(rows);
@@ -36,7 +37,10 @@ async function deleteCategory(req, res) {
         }
         res.json({ message: "Kategori berhasil dihapus" });
     }
-    catch {
-        res.status(400).json({ message: "Kategori masih digunakan produk" });
+    catch (error) {
+        if ((0, databaseErrors_1.isForeignKeyConstraintError)(error)) {
+            return res.status(400).json({ message: "Kategori masih digunakan produk" });
+        }
+        throw error;
     }
 }

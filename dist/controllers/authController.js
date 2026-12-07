@@ -26,10 +26,12 @@ async function register(req, res) {
         res.status(201).json({ message: "Register berhasil" });
     }
     catch (error) {
+        console.error("Register gagal:", error);
         res.status(500).json({ message: "Register gagal" });
     }
 }
 async function login(req, res) {
+    console.info("Permintaan login diterima");
     try {
         const { email, password } = req.body;
         if (!email || !password) {
@@ -37,6 +39,7 @@ async function login(req, res) {
         }
         const [rows] = await database_1.db.query("SELECT * FROM users WHERE email = ?", [email]);
         if (rows.length === 0) {
+            console.info("Login ditolak: akun tidak ditemukan");
             return res.status(401).json({ message: "Email atau password salah" });
         }
         const user = rows[0];
@@ -47,6 +50,7 @@ async function login(req, res) {
             cocok = true;
         }
         if (!cocok) {
+            console.info("Login ditolak: password tidak cocok");
             return res.status(401).json({ message: "Email atau password salah" });
         }
         const token = jsonwebtoken_1.default.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET || "bahamas_secret", { expiresIn: "1d" });
@@ -61,7 +65,8 @@ async function login(req, res) {
             }
         });
     }
-    catch {
+    catch (error) {
+        console.error("Login gagal:", error);
         res.status(500).json({ message: "Login gagal" });
     }
 }

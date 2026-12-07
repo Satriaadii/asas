@@ -32,11 +32,26 @@ CARA MENJALANKAN
 3. Jalankan npm install.
 4. Salin .env.example menjadi .env.
 5. Isi pengaturan MySQL di .env.
+   Gunakan hostname, port, username, password, dan schema yang sama dengan MySQL Workbench.
+   Jika server MySQL menggunakan port khusus, atur DB_PORT (contoh: DB_PORT=18011).
 6. Buat akun Cloudinary di https://cloudinary.com.
 7. Isi CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET dari dashboard Cloudinary.
 8. Jalankan npm run dev.
 
+DEPLOY KE VERCEL
+
+1. Atur Root Directory ke folder yang berisi package.json backend ini.
+2. Tambahkan DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET,
+   CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di
+   Project Settings > Environment Variables.
+3. Pastikan database mengizinkan koneksi dari deployment Vercel.
+4. Deploy ulang setelah mengubah Root Directory atau environment variables.
+5. Buka /health. Status 200 menandakan koneksi database berhasil; status 503
+   menandakan konfigurasi atau koneksi database perlu diperiksa.
+
 ENDPOINT API
+
+GET /health (cek koneksi database)
 
 AUTH
 POST /api/auth/register
